@@ -1,0 +1,148 @@
+
+
+class UserRegistration{
+   public:
+      std::string FirstName,Surname,Password,Email;
+      int IdNumber,PhoneNumber;
+
+
+
+
+      //First name conditions
+      bool FirstNameConditions(const std::string& FirstNameStr){
+         if (FirstNameStr.empty() || FirstNameStr.length() > 10){
+            std::cout<<">>> Name Needed Should have Max Char 10.";
+            return false;
+         }
+         for (char f:FirstNameStr){
+            if (!isalpha(f)){
+               std::cout<<">>> Name Should Contain Letters Only";
+               return false;
+            }
+         }
+         return true;
+      }
+      //Surname conditions
+      bool SurnameConditions(const std::string& SurnameStr){
+         if (SurnameStr.empty() || SurnameStr.length() > 10){
+            std::cout<<">>> Name Needed Should have Max Char 10";
+            return false;
+         }
+         for (char s:SurnameStr){
+            if (!isalpha(s)){
+               std::cout<<">>> Name Should Contain Letters Only";
+               return false;
+            }
+         }
+         return true;
+      }
+      //Phone No Conditions
+      bool PhoneNumberConditions(const int& PhoneNoStr){
+         if (PhoneNoStr.empty() || PhoneNoStr.length() != 9){
+            std::cout<<">>> Phone Number Needed Should Have Max 9 Digits";
+            return false;
+         }
+         if (PhoneNoStr[0] != 1 && PhoneNoStr[0] != 7){
+            std::cout<<">>> Number Should Begin with 1 or 7";
+            return false;
+         }
+         for (char p:PhoneNoStr){
+            if (!isdigit(p)){
+               std::cout<<">>> Enter a valid Phone Number.";
+               return false;
+            }
+         }
+         return true;
+      }
+      //Email Conditions
+      bool EmailConditions(const std::string& EmailStr){
+         try {
+            static const std::regex EmailPattern (R("^[\w\.-]+@[\w\.-]+\.[a-zA-Z]{2,6}$"));
+            if (!std::regex_match(EmailStr,EmailPattern)){
+               std::cout<<">>> Invalid Email Issued";
+               return false;
+            }
+         }
+         catch (...){
+            std::cout<<">>> Enter Corresponding Email.";
+            return false;
+         }
+      }
+      //Password Conditions
+      bool PasswordConditions(const std::string& PasswordStr){
+         try {
+            static const std::regex PasswordPattern (R("^(?=.*[A-Z_+])(?=.*[a-z_+])(?=.*\d)(?=.*[@#$&_€¥π£§∆÷%*])"));
+            if (!std::regex_match(PasswordStr,PasswordPattern)){
+               std::cout<<">>> Create a Strong Password.";
+               return false;
+            }
+         }
+         catch (...){
+            std::cout<<">>> Enter a Corresponding Password";
+            return false;
+         }
+      }
+      //Date of Birth Condition
+      bool DofBirthCondition(const int& DoBStr){
+         try {
+            if (DofBStr < 1 || DofBStr > 31){
+               std::cout<<">>> Invalid Date Range !!";
+               return false;
+            }
+         }
+         catch (...){
+            std::cout<<">>> Enter a Corresponding Date !!";
+            return false;
+         }
+      }
+      //Month of Birth Condition
+      bool MofBirthCondition(const int& MofBStr){
+         try {
+            if (MofBStr < 1 || MofBStr > 12){
+               std::cout<<">>> Invalid Month Range !!";
+               return false;
+            }
+         }
+         catch (...){
+            std::cout<<">>> Enter a Corresponding Month";
+         }
+      }
+      //Year of Birth Conditions
+      bool YofBirthCondition(const int& YofBStr){
+         try {
+            if (YofBStr < 1940 || YofBStr > 2008){
+               std::cout<<">>> Invalid Year Range !!";
+               return false;
+            }
+         }
+         catch (...){
+            std::cout<<">>> Enter a valid Corresponding Year !!";
+            return false;
+         }
+      }
+}
+
+
+
+class Cars{
+   public:
+      std::string Model;
+      std::string Brand;
+      std::string PlateNo;
+
+      //Available cars conditions
+      bool AvailableCarConditions(const std::string& AvailableCarStr){
+         try {
+            int val = std::stoi(AvailableCarStr);
+         }
+      }
+
+      void AvailableCars(){
+         std::cout<<"\n__________ On Sale Cars __________\n";
+      }
+      
+
+}
+
+	
+
